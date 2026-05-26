@@ -1,0 +1,239 @@
+{
+    "LOCKVIEW": {
+        "Help": "Aide",
+        "Settings": {
+            "ShowHideUI": "Afficher/Masquer l'interface",
+            "ShowHideUI_Hint": "Basculer entre l'affichage et le masquage de l'interface, si configuré dans les paramètres de scène.",
+            "PhysicalGridSize": "Taille physique de la grille",
+            "PhysicalGridSize_Hint": "Configurez les dimensions réelles pour l'utilisation de la taille physique de la grille. La largeur d'affichage correspond à la largeur réelle de votre écran, tandis que la taille de la grille correspond à la taille réelle souhaitée de la grille. L'unité peut être en millimètres ou en pouces, mais doit être identique pour les deux paramètres.",
+            "PhysicalGridSize_Hint2": "Par défaut, ces paramètres sont configurables par chaque utilisateur, mais le MJ peut définir des valeurs qui s'appliquent à tous les utilisateurs.",
+            "GmGridsize": "Forcer les paramètres du MJ",
+            "DisplayWidth": "Largeur d'affichage",
+            "Gridsize": "Taille de la grille",
+            "Documentation": "Documentation",
+            "Documentation_Hint": "Ouvrir la documentation de Lock View.",
+            "CycleViewboxes": "Parcourir les zones de vue",
+            "CycleViewboxes_Hint": "Passer d'une zone de vue à l'autre lorsque le mode Édition de zone de vue est activé.",
+            "MouseViewboxControl": "Édition de zone de vue à la souris",
+            "MouseViewboxControl_Hint": "Activer l'édition des zones de vue en faisant glisser avec le bouton droit de la souris et en utilisant la molette. Si activé, il ne sera pas possible de déplacer ou de zoomer lorsque le contrôle Édition de zone de vue est actif.",
+            "PingPan": {
+                "Label": "Comportement du déplacement vers un ping",
+                "Hint": "Configurer ce qui se passe lorsqu'un utilisateur Contrôle utilise Déplacer vers le ping alors que des verrous (zoom et/ou déplacement) sont appliqués.",
+                "Block": "Bloquer tout mouvement verrouillé",
+                "PanOnly": "Autoriser le déplacement, bloquer le zoom",
+                "ZoomOnly": "Autoriser le zoom, bloquer le déplacement",
+                "Any": "Autoriser tous les mouvements"
+            },
+            "CloneView": "Cloner la vue",
+            "CloneView_Hint": "Cloner la vue actuelle vers les utilisateurs activés."
+        },
+        "SetView": {
+            "Title": "Définir la vue",
+            "Pan": "Déplacement",
+            "Pan_Hint": "Choisissez comment déplacer la vue des utilisateurs sélectionnés.",
+            "PanModes": {
+                "InitialView": "Aller à la vue initiale",
+                "MoveGridSpaces": "Déplacer en cases de grille",
+                "MoveByCoordinates": "Déplacer par coordonnées",
+                "MoveToCoordinates": "Déplacer vers des coordonnées"
+            },
+            "Scale": "Échelle",
+            "Scale_Hint": "L'échelle à laquelle la vue sera définie.",
+            "Zoom": "Zoom",
+            "Zoom_Hint": "Choisissez comment zoomer la vue des utilisateurs sélectionnés.",
+            "ZoomModes": {
+                "DontChange": "Ne pas modifier",
+                "Set": "Définir l'échelle",
+                "Reset": "Réinitialiser au point de vue initial",
+                "PhysicalGridSize": "Définir à la taille physique de la grille"
+            },
+            "GridSpaces": "Cases de grille",
+            "GridSpaces_Hint": "Le nombre de cases de grille pour déplacer la vue en X et en Y.",
+            "Coordinates": "Coordonnées",
+            "Coordinates_Hint": "Les coordonnées centrales vers lesquelles déplacer la vue.",
+            "Apply": "Appliquer",
+            "UserHint": "Sélectionnez les utilisateurs auxquels appliquer la nouvelle vue."
+        },
+        "UserConfig": {
+            "Title": "Configurateur d'utilisateurs",
+            "Hint": "Configurer comment Lock View affecte les utilisateurs.",
+            "Name": "Nom",
+            "Role": "Rôle",
+            "Enable": "Activer",
+            "Enable_Hint": "Active toutes les fonctions de Lock View, sauf celles couvertes par Zone de vue et Statique.",
+            "Viewbox": "Zone de vue",
+            "Viewbox_Hint": "Les utilisateurs avec ce paramètre activé partagent leur vue avec les utilisateurs Contrôle. Ces derniers peuvent afficher et modifier cette vue grâce aux boutons de contrôle, ce qui leur permet de contrôler la vue d'autres utilisateurs.",
+            "Static": "Statique",
+            "Static_Hint": "Les utilisateurs statiques ne changeront pas de scène lorsque, par exemple, une scène est activée. Les utilisateurs Contrôle peuvent changer de scène pour les utilisateurs statiques en faisant un clic droit sur une scène dans la navigation et en sélectionnant Attirer les utilisateurs statiques.",
+            "Control": "Contrôle",
+            "Control_Hint": "Les utilisateurs avec ce paramètre activé peuvent contrôler les fonctions de Lock View. Cela inclut la définition des verrous (déplacement ou zoom) et la modification de la vue d'un utilisateur via la zone de vue.",
+            "UserSettings": "Paramètres des utilisateurs",
+            "UserSettings_Hint": "Configurer chaque utilisateur. Les paramètres Par défaut s'appliquent aux nouveaux utilisateurs Joueur et Joueur de confiance non configurés.",
+            "Default": "Par défaut"
+        },
+        "InitialViewConfig": {
+            "Title": "Configurateur de vue initiale",
+            "Hint_A": "Configurez la vue initiale de la scène.",
+            "Hint_B": "Si vous visualisez actuellement la scène, une zone de vue apparaîtra représentant la vue initiale.",
+            "Hint_C": "La vue résultante variera légèrement selon l'écran de l'utilisateur (par exemple, le rapport d'aspect). Certains paramètres de mise à l'échelle automatique remplaceront l'échelle de la vue initiale.",
+            "CurrentInitialView": "Position de vue initiale actuelle",
+            "NewInitialView": "Nouvelle position de vue initiale",
+            "SizeInGridSpaces": "Taille en cases de grille",
+            "X": "x",
+            "Y": "y",
+            "Scale": "Échelle",
+            "SetToPhysicalGridSize": "Définir à la taille physique de la grille",
+            "SetToPlayerView": "Définir à la vue du joueur",
+            "CaptureView": "Capturer la vue",
+            "SnapToGrid": "Aligner sur la grille",
+            "SnapDir": {
+                "TopLeft": "Haut gauche",
+                "TopRight": "Haut droit",
+                "BottomLeft": "Bas gauche",
+                "BottomRight": "Bas droit"
+            },
+            "SaveChanges": "Enregistrer les modifications"
+        },
+        "Locks": {
+            "Label": "Verrous",
+            "Hint": "Configurer les verrous pour la scène.",
+            "PanLock": "Verrou de déplacement",
+            "PanLock_Hint": "\"Verrou de déplacement\" empêche le déplacement",
+            "ZoomLock": "Verrou de zoom",
+            "ZoomLock_Hint": "\"Verrou de zoom\" empêche de zoomer ou dézoomer",
+            "BoundingBox": "Zone de délimitation",
+            "BoundingBox_Hint": "\"Zone de délimitation\" verrouille la vue à l'intérieur d'une zone définie"
+        },
+        "ControlButtons": {
+            "SetView": "Définir la vue",
+            "PanLock": "Verrou de déplacement",
+            "ZoomLock": "Verrou de zoom",
+            "BoundingBox": "Zone de délimitation",
+            "Viewbox": "Zone de vue",
+            "EditViewbox": "Éditer la zone de vue",
+            "CloneView": "Cloner la vue",
+            "ResetView": "Réinitialiser la vue",
+            "ControlButtonsConfig": "Configurateur des boutons de contrôle",
+            "ControlButtonsConfig_Hint": "Choisissez d'activer ou de désactiver tous (Activer les boutons de contrôle) ou certains boutons de contrôle de Lock View.",
+            "ControlButtonsConfig_ButtonHint": "Configurer les boutons de contrôle visibles.",
+            "EnableControlButtons": "Activer les boutons de contrôle"
+        },
+        "SceneConfigurator": {
+            "Title": "Configurateur de scènes",
+            "Hint": "Configurer les paramètres Lock View pour toutes les scènes.",
+            "Name": "Nom",
+            "Copy": "Copier",
+            "Copy_Hint": "Copier la configuration de scène pour la scène sélectionnée",
+            "Paste": "Coller",
+            "Paste_Hint": "Appliquer la configuration copiée à la scène sélectionnée",
+            "Reset": "Réinitialiser",
+            "Reset_Hint": "Réinitialiser la configuration de la scène sélectionnée à la configuration de scène « Par défaut »",
+            "Default": "Par défaut",
+            "Default_Hint": "La configuration de scène « Par défaut » est appliquée aux nouvelles scènes non configurées.",
+            "AppHint": "Configurez les paramètres Lock View pour chaque scène. Chaque ligne affiche la configuration d'une scène. Les modifications sont enregistrées et appliquées immédiatement."
+        },
+        "SceneConfig": {
+            "Autoscale": {
+                "Label": "Mise à l'échelle automatique",
+                "Hint": "Mettre automatiquement la vue à l'échelle lors du chargement de la scène.",
+                "Tooltip": "Mettre automatiquement la vue à l'échelle lors du chargement de la scène.<br><ul><li><b>Ajustement horizontal :</b> Met à l'échelle la vue pour que la scène tienne horizontalement.</li><li><b>Ajustement vertical :</b> Met à l'échelle la vue pour que la scène tienne verticalement.</li><li><b>Ajustement automatique (intérieur) :</b> Met à l'échelle la vue pour que toute la scène soit visible (la couleur de fond de la scène peut être visible).</li><li><b>Ajustement automatique (extérieur) :</b> Met à l'échelle la vue pour remplir entièrement l'écran (aucune couleur de fond visible, mais des parties de la scène peuvent être coupées).</li><li><b>Taille physique de la grille :</b> Met à l'échelle la vue pour que la grille corresponde aux dimensions réelles.</li></ul>",
+                "Off": "Désactivé",
+                "HorizontalFit": "Ajustement horizontal",
+                "HorizontalFit_Hint": "\"Ajustement horizontal\" met à l'échelle la vue pour que la scène tienne horizontalement.",
+                "VerticalFit": "Ajustement vertical",
+                "VerticalFit_Hint": "\"Ajustement vertical\" met à l'échelle la vue pour que la scène tienne verticalement.",
+                "AutomaticFitInside": "Ajustement automatique (intérieur)",
+                "AutomaticFitInside_Hint": "\"Ajustement automatique (intérieur)\" met à l'échelle la vue pour que toute la scène soit visible (la couleur de fond peut être visible).",
+                "AutomaticFitOutside": "Ajustement automatique (extérieur)",
+                "AutomaticFitOutside_Hint": "\"Ajustement automatique (extérieur)\" met à l'échelle la vue pour remplir entièrement l'écran (aucune couleur de fond visible, mais des parties de la scène peuvent être coupées).",
+                "PhysicalGridSize": "Taille physique de la grille",
+                "PhysicalGridSize_Hint": "\"Taille physique de la grille\" met à l'échelle la scène pour que la grille corresponde aux dimensions réelles."
+            },
+            "Locks": {
+                "Label": "Verrous",
+                "Hint": "Configurer les verrous pour la scène.",
+                "PanLock": "Verrou de déplacement",
+                "PanLock_Hint": "Empêcher les utilisateurs de se déplacer.",
+                "ZoomLock": "Verrou de zoom",
+                "ZoomLock_Hint": "Empêcher les utilisateurs de zoomer ou dézoomer.",
+                "BoundingBox": "Zone de délimitation",
+                "BoundingBox_Hint": "Verrouiller la vue des utilisateurs à l'intérieur d'une zone définie."
+            },
+            "UI": {
+                "Label": "Masquer les éléments d'interface",
+                "Hint": "Choisir quand masquer les éléments d'interface et lesquels masquer.",
+                "HideOn": "Masquer lors de",
+                "HideAlways": "Toujours",
+                "HideOnNever": "Jamais",
+                "HideOnSceneLoad": "Chargement de la scène",
+                "HideOnSidebarCollapse": "Réduction du panneau latéral",
+                "SceneControls": "Contrôles de scène",
+                "Hotbar": "Barre de macros",
+                "SceneNavigation": "Navigation de scène",
+                "Players": "Encadré joueurs",
+                "Sidebar": "Panneau latéral",
+                "ChatNotifications": "Notifications de chat",
+                "CameraViews": "Flux caméra"
+            },
+            "ForceInitialView": {
+                "Label": "Forcer la vue initiale",
+                "Hint_Short": "Forcer la vue à la « Position de vue initiale ».",
+                "Hint": "Forcer la vue de l'utilisateur à la « Position de vue initiale » lors du chargement de la scène. Appuyez sur le bouton pour ouvrir le configurateur de vue initiale.",
+                "Config": "Configurer la vue initiale"
+            },
+            "Sidebar": {
+                "Label": "Panneau latéral",
+                "Hint": "Configurer le panneau latéral.",
+                "ExcludeSidebar": "Exclure le panneau latéral",
+                "ExcludeSidebar_Hint": "Exclure le panneau latéral lors de la détermination de la vue d'un joueur avec la zone de vue, et lorsque la mise à l'échelle automatique est configurée.",
+                "BlackenSidebar": "Assombrir le panneau latéral",
+                "BlackenSidebar_Hint": "Supprimer la transparence du panneau latéral pour empêcher les utilisateurs de voir ce qui se trouve derrière.",
+                "OnSceneLoad": "Au chargement de la scène",
+                "OnSceneLoad_Hint": "Configurer ce qui doit arriver au panneau latéral lors du chargement de la scène : le réduire, l'étendre ou le laisser tel quel.",
+                "NoChange": "Aucun changement",
+                "Collapse": "Réduire",
+                "Expand": "Étendre"
+            },
+            "ExpandToSeeMore": "Développer pour en voir plus.",
+            "CollapseExpandAll": "Tout réduire ou développer",
+            "Collapse": "Réduire",
+            "Expand": "Développer",
+            "LockViewHelp": "Aide Lock View"
+        },
+        "DrawingConfig": {
+            "Hint_1": "Vous pouvez forcer la vue d'un joueur à rester dans la zone de ce dessin.",
+            "Hint_2": "Cela s'applique uniquement aux utilisateurs ayant « Activer » défini dans la « Configuration des utilisateurs », et lorsque « Zone de délimitation » est activée dans la « Configuration de la scène » ou via les boutons de contrôle.",
+            "Disabled": "Désactivé",
+            "Disabled_Hint": "La zone de délimitation est égale à la scène",
+            "OwnedTokens": "Tokens possédés",
+            "OwnedTokens_Hint": "Forcer la vue vers ce dessin uniquement si le joueur possède un token à l'intérieur",
+            "Always": "Toujours",
+            "Always_Hint": "Toujours forcer la vue vers ce dessin",
+            "ForceToBoundingBox": "Forcer vers la zone de délimitation"
+        },
+        "CloneView": {
+            "Title": "Cloner la vue",
+            "Hint_A": "Configurer si « Cloner la vue » clone le déplacement et/ou le zoom.",
+            "Hint_B": "Appliquer aux utilisateurs sélectionnés.",
+            "Pan": "Déplacement",
+            "Zoom": "Zoom",
+            "ButtonTitle": "Configurateur de clonage de vue",
+            "ButtonHint": "Configurer ce qui se passe lors du clonage de la vue.",
+            "DialogContent": "Cloner la vue remplacera le verrou de déplacement et de zoom. Voulez-vous vraiment continuer ?",
+            "DoNotShowAgain": "Ne plus afficher"
+        },
+        "Notifications": {
+            "CopiedSceneConfig": "Configuration de scène copiée depuis \"{scene}\"",
+            "CouldNotCopySceneConfig": "Impossible de copier la configuration de la scène \"{scene}\"",
+            "NoCopiedSceneConfig": "Aucune configuration de scène copiée",
+            "PastedSceneConfig": "Configuration de scène collée depuis \"{origin}\" vers \"{target}\"",
+            "CouldNotResetSceneConfig": "Impossible de réinitialiser la configuration de la scène \"{scene}\"",
+            "ResetSceneConfig": "Configuration de la scène \"{scene}\" réinitialisée",
+            "NoUsersSelected": "Aucun utilisateur sélectionné",
+            "NoPermission": "Vous n'avez pas la permission d'effectuer cette action"
+        },
+        "SceneNavigation": {
+            "PullStaticUsers": "Attirer les utilisateurs statiques"
+        }
+    }
+}

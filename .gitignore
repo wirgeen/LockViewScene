@@ -1,0 +1,7 @@
+# Miniatures générées par Foundry VTT
+img/.thumb/
+**/.thumb/
+
+# Fichiers système
+.DS_Store
+Thumbs.db
