@@ -53,7 +53,7 @@ function addLockOverrides() {
             If viewbox editing is enabled, prevent default canvas pan and send scale changes to users to change their view. 
             Only scale is set this way, position is handled by the Viewbox class.
         */
-        if (lockView.viewbox.editEnabled && game.settings.get('LockView', 'mouserViewboxControl')) {
+        if (lockView.viewbox.editEnabled && game.settings.get(moduleName, 'mouserViewboxControl')) {
             wrapped();
             if (args[0].scale && lockView.viewbox.getActiveViewbox()) {
                 lockView.socket.setView({
@@ -112,7 +112,7 @@ function addSceneConfigOverrides() {
      * Add Lock View options to scene config
      */
     let sceneConfig = foundry.applications.sheets.SceneConfig
-    sceneConfig.PARTS.lockView = { template: 'modules/LockView/templates/sceneConfig.hbs', scrollable: [""]};
+    sceneConfig.PARTS.lockView = { template: `modules/${moduleName}/templates/sceneConfig.hbs`, scrollable: [""]};
     sceneConfig.PARTS = Helpers.moveObjectElement('footer', 'lockView', foundry.applications.sheets.SceneConfig.PARTS);
     foundry.applications.sheets.SceneConfig.TABS.sheet.tabs.push({
         id: 'lockView',
@@ -130,7 +130,7 @@ function addSceneConfigOverrides() {
         if (this.document?._id !== null) {
             await this.document.update({
                 flags: {
-                    LockView: submitData.lockview
+                    [moduleName]: submitData.lockview
                 }
             });
 
@@ -146,12 +146,12 @@ function addSceneConfigOverrides() {
     libWrapper.register(moduleName, "foundry.applications.sheets.SceneConfig.prototype._preparePartContext", async function (wrapped, ...args) {
         if (args[0] === 'lockView') {
             let context = args[1];
-            let flags = context.document.flags.LockView;
+            let flags = context.document.flags[moduleName];
             if (!flags) {
                 flags = game.settings.get(moduleName, 'defaultSceneConfig');
                 await context.document.update({
                     flags: {
-                        LockView: flags
+                        [moduleName]: flags
                     }
                 })
             }
@@ -271,7 +271,7 @@ function addBoundingBoxOverrides() {
      * Add Lock View options to drawing config
      */
     let drawingConfig = foundry.applications.sheets.DrawingConfig
-    drawingConfig.PARTS.lockView = { template: 'modules/LockView/templates/drawingConfig.hbs', scrollable: [""]};
+    drawingConfig.PARTS.lockView = { template: `modules/${moduleName}/templates/drawingConfig.hbs`, scrollable: [""]};
     drawingConfig.PARTS = Helpers.moveObjectElement('footer', 'lockView', foundry.applications.sheets.DrawingConfig.PARTS);
     foundry.applications.sheets.DrawingConfig.TABS.sheet.tabs.push({
         id: 'lockView',
@@ -294,7 +294,7 @@ function addBoundingBoxOverrides() {
     libWrapper.register(moduleName, "foundry.applications.sheets.DrawingConfig.prototype._preparePartContext", async function (wrapped, ...args) {
         if (args[0] === 'lockView') {
             let context = args[1];
-            let flags = context.document.flags.LockView;
+            let flags = context.document.flags[moduleName];
 
             return {
                 tab: context.tabs[args[0]],
@@ -320,7 +320,7 @@ function addBoundingBoxOverrides() {
         if (this.document?._id !== null) {
             await this.document.update({
                 flags: {
-                    LockView: submitData.lockview
+                    [moduleName]: submitData.lockview
                 }
             });
 
@@ -332,7 +332,7 @@ function addBoundingBoxOverrides() {
 }
 
 export function boundingBoxHandler(coords) {
-    let drawings = canvas.scene.drawings.filter(d => d.flags?.LockView?.boundingBox === 'always' || d.flags?.LockView?.boundingBox === 'owned');
+    let drawings = canvas.scene.drawings.filter(d => d.flags?.[moduleName]?.boundingBox === 'always' || d.flags?.[moduleName]?.boundingBox === 'owned');
 
     const currentPosition = structuredClone(canvas.scene._viewPosition);
     const target = foundry.utils.mergeObject(currentPosition, coords)
@@ -362,7 +362,7 @@ export function boundingBoxHandler(coords) {
 
     //Check all drawings
     for (let drawing of drawings) {
-        const mode = drawing.flags?.LockView?.boundingBox || 'always';
+        const mode = drawing.flags?.[moduleName]?.boundingBox || 'always';
         //console.log("DRawing", drawing, mode)
 
         let isInside = true;

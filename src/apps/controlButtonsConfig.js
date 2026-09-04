@@ -31,7 +31,7 @@ export class ControlButtonsConfig extends HandlebarsApplicationMixin(Application
 
     static PARTS = {
         form: {
-            template: "./modules/LockView/templates/controlButtonsConfig.hbs",
+            template: "./modules/lockview/templates/controlButtonsConfig.hbs",
             scrollable: [""]
           }
     }

@@ -45,7 +45,7 @@ export class SetViewDialog extends HandlebarsApplicationMixin(ApplicationV2) {
 
     static PARTS = {
         form: {
-            template: "./modules/LockView/templates/setViewDialog.hbs",
+            template: "./modules/lockview/templates/setViewDialog.hbs",
             scrollable: [""]
           }
     }

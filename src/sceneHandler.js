@@ -42,9 +42,18 @@ export class SceneHandler {
         this.calculatePhysicalGridsize();
     }
 
+    /**
+     * Reads a Lock View scene flag, falling back to the hardcoded defaults if the scene
+     * hasn't been migrated/configured yet (e.g. canvasReady fires before the 'ready' hook
+     * that runs the migration).
+     */
+    getSceneFlag(scene, key) {
+        return scene.getFlag(moduleName, key) ?? this.defaultSceneConfig[key];
+    }
+
     async onSceneLoad(scene, source) {
         //Set locks
-        const locks = scene.getFlag(moduleName, 'locks');
+        const locks = this.getSceneFlag(scene, 'locks');
         lockView.locks.update(locks);
         this.setUiElements(scene, source);
         if (Helpers.getUserSetting('enable')) {
@@ -120,7 +129,7 @@ export class SceneHandler {
     }
 
     setUiElements(scene, source) {
-        const uiFlags = scene.getFlag(moduleName, 'ui');
+        const uiFlags = this.getSceneFlag(scene, 'ui');
         if (!Helpers.getUserSetting('enable')) {
             for (let [elmntId, hide] of Object.entries(uiFlags)) 
                 if (document.getElementById(elmntId)) {
@@ -131,7 +140,7 @@ export class SceneHandler {
             return;
         }
 
-        const blackenSidebar = scene.getFlag(moduleName, 'sidebar').blacken;
+        const blackenSidebar = this.getSceneFlag(scene, 'sidebar').blacken;
         lockView.styles.setBlackenSidebar(blackenSidebar);
         
 
@@ -152,7 +161,7 @@ export class SceneHandler {
     } 
 
     setSidebar(scene) {
-        const sidebarFlags = scene.getFlag(moduleName, 'sidebar');
+        const sidebarFlags = this.getSceneFlag(scene, 'sidebar');
         
         if (sidebarFlags.sceneLoad !== 'noChange') {
             if (sidebarFlags.sceneLoad === 'expand') ui.sidebar.expand();
@@ -162,7 +171,7 @@ export class SceneHandler {
 
     forceShowUi() {
         this.forceUi = !this.forceUi;
-        const hideOn = canvas.scene.getFlag(moduleName, 'ui').hideOn;
+        const hideOn = this.getSceneFlag(canvas.scene, 'ui').hideOn;
         if (hideOn === 'sidebar') this.setUiElements(canvas.scene, ui.sidebar.expanded ? 'off' : 'sidebarCollapse');
         else this.setUiElements(canvas.scene, 'forceShowUi');
     }

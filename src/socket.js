@@ -4,7 +4,7 @@ import { Helpers } from "./helpers.js";
 export class Socket {
     constructor() {
 
-        game.socket.on('module.LockView', (payload) => {
+        game.socket.on(`module.${moduleName}`, (payload) => {
             //console.log('pl', payload)
             const messageType = payload.messageType;
             const sender = payload.sender;
@@ -188,7 +188,7 @@ export class Socket {
 
     emit(messageType, target='all', data) {
         //console.log('emit', messageType, target, data)
-        game.socket.emit('module.LockView', {
+        game.socket.emit(`module.${moduleName}`, {
             messageType,
             sender: game.userId,
             target, 

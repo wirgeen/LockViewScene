@@ -162,7 +162,7 @@ export class ViewboxDrawing extends foundry.canvas.layers.CanvasLayer {
 
         /* Button to move the view of a user. Only visible if this.editEnabled is true */
         this.moveButton = this.drawButton({
-            icon: 'modules/LockView/img/icons/arrows-alt-solid.png',
+            icon: `modules/${moduleName}/img/icons/arrows-alt-solid.png`,
             offset: { x: -20, y: -20 },
             color: data.color,
             cursor: 'move',
@@ -172,7 +172,7 @@ export class ViewboxDrawing extends foundry.canvas.layers.CanvasLayer {
 
         /* Button to resize the view of a user. Only visible if this.editEnabled is true */
         this.resizeButton = this.drawButton({
-            icon: 'modules/LockView/img/icons/compress-arrows-alt-solid.png',
+            icon: `modules/${moduleName}/img/icons/compress-arrows-alt-solid.png`,
             offset: { x: 20 + data.width, y: 20 + data.height },
             color: data.color,
             cursor: 'nw-resize',

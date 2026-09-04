@@ -1,4 +1,5 @@
 import { Helpers } from "./helpers.js";
+import { moduleName } from "../lockview.js";
 
 export class Locks {
     pan = false;
@@ -46,7 +47,7 @@ export class Locks {
 
         if (options.save && Helpers.getUserSetting('control')) {
             if (game.user.isGM) {
-                canvas.scene.setFlag('LockView', 'locks', this.get());
+                canvas.scene.setFlag(moduleName, 'locks', this.get());
             }
             else {
                 lockView.socket.requestFlagSet({flag: 'locks', value: this.get(), scene: canvas.scene._id});

@@ -30,7 +30,7 @@ export class SceneConfigurator extends HandlebarsApplicationMixin(ApplicationV2)
 
     static PARTS = {
         form: {
-            template: "./modules/LockView/templates/sceneConfigurator.hbs",
+            template: "./modules/lockview/templates/sceneConfigurator.hbs",
             scrollable: [""]
           }
     }
@@ -48,7 +48,7 @@ export class SceneConfigurator extends HandlebarsApplicationMixin(ApplicationV2)
         const scene = sceneId === 'defaultSceneConfig' ? {name: Helpers.localize('Default', 'SceneConfigurator')} : game.scenes.get(sceneId);
         if (!scene) return ui.notifications.error("Lock View: " + Helpers.localize("CouldNotCopySceneConfig", "Notifications", {scene:scene.name}));
         this.copy = {
-            flags: sceneId === 'defaultSceneConfig' ? game.settings.get(moduleName, 'defaultSceneConfig') : scene.flags.LockView,
+            flags: sceneId === 'defaultSceneConfig' ? game.settings.get(moduleName, 'defaultSceneConfig') : scene.flags[moduleName],
             scene: sceneId,
             sceneName: scene.name
         }
@@ -67,7 +67,7 @@ export class SceneConfigurator extends HandlebarsApplicationMixin(ApplicationV2)
 
             await scene.update({
                 flags: {
-                    LockView: this.copy.flags
+                    [moduleName]: this.copy.flags
                 }
             })
             
@@ -87,7 +87,7 @@ export class SceneConfigurator extends HandlebarsApplicationMixin(ApplicationV2)
 
         await scene.update({
             flags: {
-                LockView: game.settings.get(moduleName, 'defaultSceneConfig')
+                [moduleName]: game.settings.get(moduleName, 'defaultSceneConfig')
             }
         })
         
@@ -105,7 +105,7 @@ export class SceneConfigurator extends HandlebarsApplicationMixin(ApplicationV2)
             scenes.push({
                 id: scene.id,
                 name: scene.name,
-                settings: lockView.sceneHandler.getSceneConfig(scene.flags.LockView)
+                settings: lockView.sceneHandler.getSceneConfig(scene.flags[moduleName] ?? lockView.sceneHandler.defaultSceneConfig)
             })
         }
         scenes.push({
@@ -145,11 +145,11 @@ export class SceneConfigurator extends HandlebarsApplicationMixin(ApplicationV2)
             else {
                 const scene = game.scenes.get(sceneId); 
                 if (!scene) return;
-                let flags = scene.flags.LockView;
+                let flags = scene.flags[moduleName];
                 Helpers.setNestedObjectValue(key, flags, value);
                 await scene.update({
                     flags: {
-                        LockView: flags
+                        [moduleName]: flags
                     }
                 })
                 lockView.sceneHandler.onSceneLoad(scene);

@@ -20,12 +20,15 @@ export class migrationHandler {
     }
 
     migrateScene(scene) {
-        const flags = this.migrateFlags(scene.flags.LockView);
+        // Read from the legacy 'LockView' flag scope (pre-2.0.2 casing) for backwards compatibility,
+        // falling back to the current 'lockview' scope.
+        const flags = this.migrateFlags(scene.flags.lockview ?? scene.flags.LockView);
         if (!flags) return;
         console.log(`Lock View: Configuring/migrating scene flags for scene "${scene.name}"`)
         scene.update({
             flags: {
-                LockView: flags
+                [moduleName]: flags,
+                "-=LockView": null
             }
         })
     }
@@ -98,7 +101,7 @@ export class migrationHandler {
         await scene.unsetFlag(moduleName, 'rotation');
         await scene.unsetFlag(moduleName, 'rotation');
         
-        return scene.flags.LockView;
+        return scene.flags[moduleName];
     }
     
 }

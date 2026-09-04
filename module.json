@@ -1,5 +1,5 @@
 {
-    "id": "LockView",
+    "id": "lockview",
     "title": "Lock View",
     "description": "Lock View is a module that helps GMs take control of what players can view. It can lock the view of players by enabling the GM to block zooming and panning. It can give control over the player's view, allowing the GM to zoom and pan it. It can autoscale the view to, for example, fit the canvas or scale it to a physical grid size.",
     "version": "2.0.2",
@@ -37,15 +37,15 @@
     "media": [
         {
             "type": "icon",
-            "url": "modules/LockView/img/MaterialFoundry512x512.png"
+            "url": "modules/lockview/img/MaterialFoundry512x512.png"
         },
         {
             "type": "setup",
-            "url": "modules/LockView/img/MaterialFoundry2560x1440.jpg"
+            "url": "modules/lockview/img/MaterialFoundry2560x1440.jpg"
         },
         {
             "type": "cover",
-            "url": "modules/LockView/img/MaterialFoundry2560x1440.jpg"
+            "url": "modules/lockview/img/MaterialFoundry2560x1440.jpg"
         }
     ],
     "url": "https://github.com/wirgeen/LockViewScene",

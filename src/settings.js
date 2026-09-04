@@ -164,7 +164,7 @@ export function registerSettings() {
     });
 
     //Register keybinding to show or hide the UI elements
-    game.keybindings.register("LockView", "showHideUI", {
+    game.keybindings.register(moduleName, "showHideUI", {
         name: "LOCKVIEW.Settings.ShowHideUI",
         hint: "LOCKVIEW.Settings.ShowHideUI_Hint",
         editable: [
@@ -175,7 +175,7 @@ export function registerSettings() {
     });
 
     //Register keybinding to cycle through the active viewbox
-    game.keybindings.register("LockView", "cycleViewboxes", {
+    game.keybindings.register(moduleName, "cycleViewboxes", {
         name: "LOCKVIEW.Settings.CycleViewboxes",
         hint: "LOCKVIEW.Settings.CycleViewboxes_Hint",
         editable: [
@@ -186,7 +186,7 @@ export function registerSettings() {
     });
 
     //Register keybinding to clone the view
-    game.keybindings.register("LockView", "cloneView", {
+    game.keybindings.register(moduleName, "cloneView", {
         name: "LOCKVIEW.Settings.CloneView",
         hint: "LOCKVIEW.Settings.CloneView_Hint",
         editable: [
@@ -203,8 +203,8 @@ export function registerSettings() {
      */
     Hooks.on('renderSettingsConfig', (app, elmnt) => {
         const gmGridSize = game.settings.get(moduleName, "GmGridsize");
-        const displayWidthElmnt = elmnt.querySelector("input[name='LockView.DisplayWidth']");
-        const gridSizeElmnt = elmnt.querySelector("input[name='LockView.Gridsize']");
+        const displayWidthElmnt = elmnt.querySelector(`input[name='${moduleName}.DisplayWidth']`);
+        const gridSizeElmnt = elmnt.querySelector(`input[name='${moduleName}.Gridsize']`);
 
         const fieldset = document.createElement('fieldset');
 
@@ -220,7 +220,7 @@ export function registerSettings() {
         fieldset.appendChild(displayWidthElmnt.parentElement.parentElement);
         fieldset.appendChild(gridSizeElmnt.parentElement.parentElement);
         if (game.user.isGM) {
-            fieldset.appendChild(elmnt.querySelector("input[name='LockView.GmGridsize']").parentElement.parentElement);
+            fieldset.appendChild(elmnt.querySelector(`input[name='${moduleName}.GmGridsize']`).parentElement.parentElement);
         }
         else {
             const dummySetting = document.createElement('div');
@@ -242,9 +242,9 @@ export function registerSettings() {
             }
         }
 
-        document.querySelector(`[data-category="LockView"]`).appendChild(fieldset)
+        document.querySelector(`[data-category="${moduleName}"]`).appendChild(fieldset)
 
-        const lvSettings = document.querySelector(`[data-category="LockView"]`).getElementsByClassName('form-group')[0] 
+        const lvSettings = document.querySelector(`[data-category="${moduleName}"]`).getElementsByClassName('form-group')[0] 
 
         //Documentation button
         lvSettings.before(createSettingsButton(localize("Documentation"), "fas fa-circle-question", localize("Documentation_Hint"), ()=> open(documentationUrl)));

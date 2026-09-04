@@ -31,7 +31,7 @@ export class UserConfig extends HandlebarsApplicationMixin(ApplicationV2) {
 
     static PARTS = {
         form: {
-            template: "./modules/LockView/templates/userConfig.hbs",
+            template: "./modules/lockview/templates/userConfig.hbs",
             scrollable: [""]
           }
     }
