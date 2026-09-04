@@ -1,5 +1,9 @@
 # Changelog
 
+### v2.1.0 - 04-09-2026
+
+* Module renamed from "Lock View" (`lockview`) to "LockViewScene" (`lockviewscene`) to reflect this fork's identity. Existing scene flags are migrated automatically on first load.
+
 ### v2.0.2 - 07-11-2025
 
 Fixes:

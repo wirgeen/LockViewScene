@@ -15,7 +15,7 @@ import { SetViewDialog } from "./src/apps/setViewDialog.js";
 import { CloneView } from "./src/apps/cloneView.js";
 import { ControlButtonsConfig } from "./src/apps/controlButtonsConfig.js";
 
-export const moduleName = "lockview";
+export const moduleName = "lockviewscene";
 export const documentationUrl = "https://materialfoundry.github.io/LockView/";
 
 //CONFIG.debug.hooks = true;

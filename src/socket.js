@@ -1,4 +1,4 @@
-import { moduleName } from "../lockview.js";
+import { moduleName } from "../lockviewscene.js";
 import { Helpers } from "./helpers.js";
 
 export class Socket {

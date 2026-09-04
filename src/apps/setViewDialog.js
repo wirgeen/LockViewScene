@@ -1,4 +1,4 @@
-import { moduleName } from "../../lockview.js";
+import { moduleName } from "../../lockviewscene.js";
 import { Helpers } from "../helpers.js";
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api
 
@@ -45,7 +45,7 @@ export class SetViewDialog extends HandlebarsApplicationMixin(ApplicationV2) {
 
     static PARTS = {
         form: {
-            template: "./modules/lockview/templates/setViewDialog.hbs",
+            template: "./modules/lockviewscene/templates/setViewDialog.hbs",
             scrollable: [""]
           }
     }

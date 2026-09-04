@@ -30,7 +30,7 @@ export class CloneView extends HandlebarsApplicationMixin(ApplicationV2) {
 
     static PARTS = {
         form: {
-            template: "./modules/lockview/templates/cloneView.hbs",
+            template: "./modules/lockviewscene/templates/cloneView.hbs",
             scrollable: [""]
           }
     }

@@ -1,4 +1,4 @@
-import { moduleName, documentationUrl } from "../lockview.js";
+import { moduleName, documentationUrl } from "../lockviewscene.js";
 
 export class Helpers {
 

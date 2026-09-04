@@ -1,28 +1,36 @@
-# Lock View
+# LockViewScene
+
 ## Introduction
 
-Lock View is a [Foundry VTT](https://foundryvtt.com/) module that provides the GM or a designated player with options to control how Foundry is displayed and controlled. The main features include:
+LockViewScene est une reprise du module [Foundry VTT](https://foundryvtt.com/) **Lock View**, créé à l'origine par Material Foundry. Ce fork a été mis à jour pour être compatible avec **Foundry VTT v14**, et inclut une **traduction française**. Il donne au MJ (ou à un joueur désigné) les moyens de contrôler l'affichage de Foundry pour les joueurs. Fonctionnalités principales :
 
-* <b>Autoscaling</b>: Autoscaling the scene so it fills the display or scaled so the grid corresponds with physical dimensions.
-* <b>Locks</b>: Pan & zoom locks to prevent users from panning or zooming, or force their view to stay within a specified bounding box.
-* <b>Force Initial View</b>: Make sure that a scene loads to a specified view position and scale.
-* <b>Viewbox</b>: Allows the GM to see the view of users, represented by rectangles drawn on the canvas.
-* <b>Panning & Zooming User Views</b>: Move a user's view to a specific point, or offset it by a specific amount of grid spaces.
-* <b>Cloning View</b>: Apply your current view to users.
+* <b>Mise à l'échelle automatique</b> : adapte la vue pour remplir l'écran ou pour que la grille corresponde à des dimensions physiques.
+* <b>Verrous</b> : verrouillage du pan & zoom pour empêcher les joueurs de déplacer/zoomer leur vue, ou forcer leur vue à rester dans une zone définie.
+* <b>Vue initiale forcée</b> : garantit qu'une scène se charge sur une position et une échelle de vue spécifiques.
+* <b>Viewbox</b> : permet au MJ de voir la vue de chaque joueur, représentée par des rectangles dessinés sur le canvas.
+* <b>Pan & zoom des vues joueurs</b> : déplace la vue d'un joueur vers un point précis, ou la décale d'un nombre de cases de grille.
+* <b>Clonage de vue</b> : applique votre vue actuelle aux joueurs.
 
-### [Documentation](https://materialfoundry.github.io/LockView/)
+## Pourquoi ce fork ?
 
-## Module Compatibility
-When 'Zoom Lock' or 'Pan Lock' are enabled, this module disables all zooming and/or panning functionality, regardless of who or what is requesting that zoom or pan. This means that, for example, modules that try to pan or zoom won't work. Lock View uses [libWrapper](https://foundryvtt.com/packages/lib-wrapper), through which incompatibilities might be prevented/fixed.
+Le module original, [Lock View](https://github.com/MaterialFoundry/LockView), n'était plus mis à jour pour les versions récentes de Foundry. LockViewScene reprend l'intégralité de son code et de ses fonctionnalités, avec :
 
-## Foundry Compatibility
-This module has been tested to work with Foundry V13.<br>
-Lock View versions are available for older Foundry versions, see [here](https://foundryvtt.com/packages/LockView).
+* Les correctifs nécessaires à la compatibilité **Foundry VTT v14**.
+* Une **traduction française** complète (interface et paramètres).
 
-## Feedback
-Feel free [report an issue/suggestion](https://github.com/MaterialFoundry/LockView/issues), contact me on Discord (materialfoundry), or send me an email: info@materialfoundry.nl.
+L'identifiant technique du module a changé de `lockview` à `lockviewscene` pour ce fork ; une migration automatique reprend les réglages de scène existants depuis les anciennes versions au premier chargement.
 
-## Credits
-**Author**: Material Foundry (materialfoundry on Discord)
+## Compatibilité du module
+Lorsque le verrou de zoom ou de pan est activé, ce module désactive toute possibilité de zoomer ou de déplacer la vue, quel que soit le module ou la fonctionnalité à l'origine de la demande. LockViewScene utilise [libWrapper](https://foundryvtt.com/packages/lib-wrapper), ce qui permet de prévenir/corriger d'éventuelles incompatibilités.
 
-If you enjoy using my modules, please consider supporting me on [Patreon](https://www.patreon.com/materialfoundry) or buy me a coffee through [Ko-fi](https://ko-fi.com/materialfoundry). 
+## Compatibilité Foundry
+Ce module a été testé avec Foundry VTT v14.
+
+## Retours et suggestions
+Pour un problème ou une suggestion concernant ce fork (LockViewScene), ouvrez une [issue sur ce dépôt](https://github.com/wirgeen/LockViewScene/issues).
+
+## Crédits
+**Module original** : Material Foundry (materialfoundry sur Discord) — [Lock View](https://github.com/MaterialFoundry/LockView)<br>
+**Fork / mise à jour v14 / traduction FR** : wirgeen
+
+Si vous appréciez le module original, pensez à soutenir Material Foundry sur [Patreon](https://www.patreon.com/materialfoundry) ou [Ko-fi](https://ko-fi.com/materialfoundry).

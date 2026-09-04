@@ -1,4 +1,4 @@
-import { moduleName } from "../../lockview.js";
+import { moduleName } from "../../lockviewscene.js";
 import { Helpers } from "../helpers.js";
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api
 
@@ -31,7 +31,7 @@ export class UserConfig extends HandlebarsApplicationMixin(ApplicationV2) {
 
     static PARTS = {
         form: {
-            template: "./modules/lockview/templates/userConfig.hbs",
+            template: "./modules/lockviewscene/templates/userConfig.hbs",
             scrollable: [""]
           }
     }

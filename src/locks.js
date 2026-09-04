@@ -1,5 +1,5 @@
 import { Helpers } from "./helpers.js";
-import { moduleName } from "../lockview.js";
+import { moduleName } from "../lockviewscene.js";
 
 export class Locks {
     pan = false;

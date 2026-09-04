@@ -1,4 +1,4 @@
-import { moduleName } from "../lockview.js";
+import { moduleName } from "../lockviewscene.js";
 
 export class migrationHandler {
 
@@ -20,14 +20,17 @@ export class migrationHandler {
     }
 
     migrateScene(scene) {
-        // Read from the legacy 'LockView' flag scope (pre-2.0.2 casing) for backwards compatibility,
-        // falling back to the current 'lockview' scope.
+        // Read from the current scope first, then fall back to the legacy scopes:
+        // 'lockview' (pre-2.1.0 id, module was called "Lock View") and 'LockView'
+        // (pre-2.0.2 casing bug) for backwards compatibility.
+        if (scene.flags[moduleName]) return;
         const flags = this.migrateFlags(scene.flags.lockview ?? scene.flags.LockView);
         if (!flags) return;
-        console.log(`Lock View: Configuring/migrating scene flags for scene "${scene.name}"`)
+        console.log(`LockViewScene: Configuring/migrating scene flags for scene "${scene.name}"`)
         scene.update({
             flags: {
                 [moduleName]: flags,
+                "-=lockview": null,
                 "-=LockView": null
             }
         })

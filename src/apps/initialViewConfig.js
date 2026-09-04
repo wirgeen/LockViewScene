@@ -1,4 +1,4 @@
-import { moduleName } from "../../lockview.js";
+import { moduleName } from "../../lockviewscene.js";
 import { Helpers } from "../helpers.js";
 import { ViewboxDrawing } from "../viewbox.js";
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api
@@ -39,7 +39,7 @@ export class InitialViewConfig extends HandlebarsApplicationMixin(ApplicationV2)
 
     static PARTS = {
         form: {
-            template: "./modules/lockview/templates/initialViewConfig.hbs",
+            template: "./modules/lockviewscene/templates/initialViewConfig.hbs",
             scrollable: [""]
           }
     }

@@ -1,18 +1,22 @@
 {
-    "id": "lockview",
-    "title": "Lock View",
-    "description": "Lock View is a module that helps GMs take control of what players can view. It can lock the view of players by enabling the GM to block zooming and panning. It can give control over the player's view, allowing the GM to zoom and pan it. It can autoscale the view to, for example, fit the canvas or scale it to a physical grid size.",
-    "version": "2.0.2",
+    "id": "lockviewscene",
+    "title": "LockViewScene",
+    "description": "LockViewScene is a continuation of Material Foundry's Lock View module, updated for Foundry VTT v14 with a French translation. It helps GMs take control of what players can view: it can lock the view of players by enabling the GM to block zooming and panning, give control over the player's view (zoom/pan), and autoscale the view to fit the canvas or a physical grid size.",
+    "version": "2.1.0",
     "authors": [
         {
             "name": "Material Foundry",
             "email": "info@materialfoundry.nl",
             "discord": "MaterialFoundry",
             "patreon": "MaterialFoundry"
+        },
+        {
+            "name": "wirgeen",
+            "url": "https://github.com/wirgeen"
         }
     ],
     "esmodules": [
-        "./lockview.js"
+        "./lockviewscene.js"
     ],
     "styles": [
         "./css/style.css"
@@ -37,18 +41,18 @@
     "media": [
         {
             "type": "icon",
-            "url": "modules/lockview/img/MaterialFoundry512x512.png"
+            "url": "modules/lockviewscene/img/MaterialFoundry512x512.png"
         },
         {
             "type": "setup",
-            "url": "modules/lockview/img/MaterialFoundry2560x1440.jpg"
+            "url": "modules/lockviewscene/img/MaterialFoundry2560x1440.jpg"
         },
         {
             "type": "cover",
-            "url": "modules/lockview/img/MaterialFoundry2560x1440.jpg"
+            "url": "modules/lockviewscene/img/MaterialFoundry2560x1440.jpg"
         }
     ],
     "url": "https://github.com/wirgeen/LockViewScene",
     "manifest": "https://github.com/wirgeen/LockViewScene/releases/latest/download/module.json",
-    "download": "https://github.com/wirgeen/LockViewScene/releases/download/v2.0.2/module.zip"
+    "download": "https://github.com/wirgeen/LockViewScene/releases/download/v2.1.0/module.zip"
 }
